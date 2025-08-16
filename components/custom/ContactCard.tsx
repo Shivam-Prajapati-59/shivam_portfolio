@@ -1,0 +1,174 @@
+import { DockIcon, Github, Linkedin, Mail, Twitter, User } from "lucide-react";
+import React from "react";
+import { motion } from "framer-motion";
+
+const ContactCard = () => {
+  const socialLinks = [
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/shivam-prajapati12/",
+      color: "text-blue-500",
+      hoverColor: "hover:text-blue-400",
+    },
+    {
+      icon: Twitter,
+      href: "https://x.com/Shivamp69_",
+      color: "text-blue-400",
+      hoverColor: "hover:text-blue-300",
+    },
+    {
+      icon: Github,
+      href: "https://github.com/Shivam-Prajapati-59",
+      color: "text-blue-400",
+      hoverColor: "hover:text-blue-300",
+    },
+    {
+      icon: DockIcon,
+      href: "https://drive.google.com/file/d/1Hk4cZfMs3ZXc78CjqX6tLm2gCe53I8br/view?usp=sharing",
+      color: "text-blue-400",
+      hoverColor: "hover:text-blue-300",
+    },
+  ];
+
+  return (
+    <motion.div
+      className="w-full h-full"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <div className="relative z-10 h-full flex flex-col">
+        {/* Header */}
+        <motion.div
+          className="flex items-center gap-2 mb-4"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <motion.div
+            className="w-9 h-9 rounded-full bg-purple-300 flex items-center justify-center shadow-lg"
+            whileHover={{ scale: 1.1, rotate: 5 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          >
+            <Mail className="w-5 h-5 text-purple-800" strokeWidth={2.5} />
+          </motion.div>
+          <motion.h3
+            className="text-4xl font-extrabold text-white tracking-wider"
+            style={{
+              textShadow:
+                "0 0 10px rgba(16, 185, 129, 0.7), 1px 1px 2px rgba(0, 0, 0, 0.8)",
+              filter: "contrast(1.3) brightness(1.2)",
+            }}
+            whileHover={{ scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            Contact
+          </motion.h3>
+        </motion.div>
+
+        <motion.div
+          className="flex-1"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          <motion.p
+            className="text-white"
+            whileHover={{ scale: 1.01 }}
+            transition={{ type: "spring", stiffness: 400 }}
+          >
+            I'm always open to new opportunities and collaborations. Feel free
+            to reach out via email or through my social media channels!
+          </motion.p>
+        </motion.div>
+
+        {/* Contact Details */}
+        <motion.div
+          className="space-y-4 mt-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+        >
+          <motion.div
+            className="flex items-center gap-4"
+            whileHover={{ x: 5 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+          >
+            <motion.div
+              whileHover={{ scale: 1.2, rotate: 10 }}
+              transition={{ type: "spring", stiffness: 500, damping: 15 }}
+            >
+              <Mail className="w-6 h-6 text-blue-500" />
+            </motion.div>
+            <motion.span
+              className="text-lg text-white"
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 400 }}
+            >
+              workshivam00@gmail.com
+            </motion.span>
+          </motion.div>
+        </motion.div>
+
+        {/* Social Media Links */}
+        <motion.div
+          className="mt-4 space-y-2"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+        >
+          <motion.p
+            className="text-white"
+            whileHover={{ x: 2 }}
+            transition={{ type: "spring", stiffness: 400 }}
+          >
+            Find me on social media:
+          </motion.p>
+          <motion.div
+            className="flex items-center gap-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          >
+            {socialLinks.map((social, index) => (
+              <motion.span
+                key={index}
+                className="text-lg text-white"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 0.3,
+                  delay: 0.7 + index * 0.1,
+                  type: "spring",
+                  stiffness: 400,
+                  damping: 20,
+                }}
+                whileHover={{
+                  scale: 1.2,
+                  rotate: 5,
+                  y: -3,
+                }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <motion.a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                  whileHover={{ rotate: -5 }}
+                  transition={{ type: "spring", stiffness: 600, damping: 15 }}
+                >
+                  <social.icon
+                    className={`w-6 h-6 ${social.color} ${social.hoverColor} transition-colors duration-200`}
+                  />
+                </motion.a>
+              </motion.span>
+            ))}
+          </motion.div>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+};
+
+export default ContactCard;
