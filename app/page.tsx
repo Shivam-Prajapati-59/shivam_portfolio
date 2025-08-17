@@ -278,11 +278,11 @@ export default function Home() {
               jobTitle: "Full Stack Developer",
               description:
                 "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies",
-              url: "https://shivam-prajapati.vercel.app",
+              url: "https://www.theshivam.tech/",
               sameAs: [
                 "https://github.com/Shivam-Prajapati-59",
-                "https://linkedin.com/in/shivam-prajapati",
-                "https://twitter.com/shivam_prajapati",
+                "https://linkedin.com/in/shivam-prajapati12",
+                "https://x.com/Shivamp69_",
               ],
               knowsAbout: [
                 "React",
@@ -307,7 +307,7 @@ export default function Home() {
               },
               mainEntityOfPage: {
                 "@type": "WebPage",
-                "@id": "https://shivam-prajapati.vercel.app",
+                "@id": "https://www.theshivam.tech/",
               },
             }),
           }}
