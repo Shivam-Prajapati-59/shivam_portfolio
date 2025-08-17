@@ -10,16 +10,18 @@ export default function Home() {
   const [isClient, setIsClient] = useState(false);
 
   // Generate consistent particle positions
-  const [particles, setParticles] = useState<Array<{
-    left: number;
-    top: number;
-    delay: number;
-    duration: number;
-  }>>([]);
+  const [particles, setParticles] = useState<
+    Array<{
+      left: number;
+      top: number;
+      delay: number;
+      duration: number;
+    }>
+  >([]);
 
   useEffect(() => {
     setIsClient(true);
-    
+
     // Generate particles only on client side
     const particleData = Array.from({ length: 20 }, (_, i) => ({
       left: Math.random() * 100,
@@ -221,7 +223,7 @@ export default function Home() {
   }
 
   return (
-    <div className="animate-[fadeIn_0.8s_ease-out_forwards] opacity-0">
+    <div className="animate-[fadeIn_0.8s_ease-out_forwards] opacity-0 overflow-x-hidden">
       <ThemedBackground
         alt="Village background"
         className="h-screen w-screen"
