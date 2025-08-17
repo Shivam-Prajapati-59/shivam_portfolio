@@ -266,6 +266,52 @@ export default function Home() {
             animation-direction: reverse;
           }
         `}</style>
+
+        {/* Structured Data for SEO */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Shivam Prajapati",
+              jobTitle: "Full Stack Developer",
+              description:
+                "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies",
+              url: "https://shivam-prajapati.vercel.app",
+              sameAs: [
+                "https://github.com/Shivam-Prajapati-59",
+                "https://linkedin.com/in/shivam-prajapati",
+                "https://twitter.com/shivam_prajapati",
+              ],
+              knowsAbout: [
+                "React",
+                "Next.js",
+                "JavaScript",
+                "TypeScript",
+                "Node.js",
+                "Full Stack Development",
+                "Web Development",
+                "Software Engineering",
+              ],
+              alumniOf: {
+                "@type": "EducationalOrganization",
+                name: "Your University/College Name",
+              },
+              hasOccupation: {
+                "@type": "Occupation",
+                name: "Full Stack Developer",
+                occupationalCategory: "15-1254.00",
+                description:
+                  "Develops both front-end and back-end portions of websites and web applications",
+              },
+              mainEntityOfPage: {
+                "@type": "WebPage",
+                "@id": "https://shivam-prajapati.vercel.app",
+              },
+            }),
+          }}
+        />
       </ThemedBackground>
     </div>
   );
