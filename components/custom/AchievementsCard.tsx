@@ -42,7 +42,7 @@ const Achievements = [
   },
   {
     id: 4,
-    title: "Codeforces — Expert",
+    title: "CodeChef — 1300+",
     icon: (
       <Code
         className="w-5 h-5 text-blue-500"
@@ -50,7 +50,7 @@ const Achievements = [
         aria-hidden="true"
       />
     ),
-    description: "Expert rating achieved",
+    description: "1300+ rating achieved",
   },
 ];
 
