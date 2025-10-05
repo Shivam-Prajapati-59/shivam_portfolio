@@ -66,7 +66,7 @@ export const metadata: Metadata = {
       "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies. View my portfolio, projects, and achievements in software development.",
     images: [
       {
-        url: "/samurai-dark.png",
+        url: "/samurai-dark.webp",
         width: 1200,
         height: 630,
         alt: "Shivam Prajapati - Full Stack Developer Portfolio",
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     title: "Shivam Prajapati - Full Stack Developer & Software Engineer",
     description:
       "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies. View my portfolio, projects, and achievements.",
-    images: ["/samurai-dark.png"],
+    images: ["/samurai-dark.webp"],
     creator: "@shivam_prajapati",
   },
   verification: {

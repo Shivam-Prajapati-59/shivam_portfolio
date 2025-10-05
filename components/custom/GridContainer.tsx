@@ -69,7 +69,7 @@ const GridContainer = () => {
           <div className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-5 row-span-1 lg:row-span-5 backdrop-blur-sm bg-white/3 border border-white/15 rounded-lg sm:rounded-xl shadow-2xl hover:bg-white/8 transition-all duration-300 relative overflow-hidden min-h-[150px] sm:min-h-[200px] lg:min-h-auto">
             <div className="absolute inset-0 bg-gradient-to-br from-orange-500/3 to-red-600/3"></div>
             <Image
-              src="/new_assets/host.png"
+              src="/new_assets/host.webp"
               alt="Call of Duty Video"
               className="w-full h-full object-cover rounded-lg scale-150 mt-15 mr-10"
               width={500}
@@ -146,7 +146,7 @@ const GridContainer = () => {
                 <span className="en">Reebot.</span>
               </h1>
               <Image
-                src="/new_assets/ghostcool-Photoroom.png"
+                src="/new_assets/ghostcool-Photoroom.webp"
                 alt="Samurai Ghost"
                 className="h-[170px] w-auto object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]"
                 width={150}

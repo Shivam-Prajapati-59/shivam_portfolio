@@ -17,12 +17,12 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon",
       },
       {
-        src: "/samurai-dark.png",
+        src: "/samurai-dark.webp",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        src: "/samurai-dark.png",
+        src: "/samurai-dark.webp",
         sizes: "512x512",
         type: "image/png",
       },

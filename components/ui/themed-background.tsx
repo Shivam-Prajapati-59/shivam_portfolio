@@ -4,8 +4,8 @@ import { useTheme } from "next-themes";
 import Image from "next/image";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
-import villageDark from "@/public/samurai-dark.png";
-import villageLight from "@/public/samurai-light.png";
+import villageDark from "@/public/samurai-dark.webp";
+import villageLight from "@/public/samurai-light.webp";
 import { ThemeToggle } from "./theme-toggle";
 
 interface ThemedBackgroundProps {
