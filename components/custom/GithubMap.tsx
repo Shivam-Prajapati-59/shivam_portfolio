@@ -2,6 +2,7 @@ import React from "react";
 import GitHubCalendar from "react-github-calendar";
 import { motion } from "framer-motion";
 import { GithubIcon } from "lucide-react";
+import { GITHUB_USERNAME } from "@/lib/constants";
 
 const GithubMap = () => {
   return (
@@ -33,7 +34,7 @@ const GithubMap = () => {
           GitHub Contributions :
         </motion.h3>
       </motion.div>
-      <GitHubCalendar username="Shivam-Prajapati-59" />
+      <GitHubCalendar username={GITHUB_USERNAME} />
     </div>
   );
 };

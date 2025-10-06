@@ -1,73 +1,44 @@
 "use client";
-import React, { useState } from "react";
+import React, { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trophy, Award, Code, Zap } from "lucide-react";
-
-const Achievements = [
-  {
-    id: 1,
-    title: "@ETHGlobal 2025 Winner",
-    icon: (
-      <Code
-        className="w-5 h-5 text-indigo-500"
-        strokeWidth={2.5}
-        aria-hidden="true"
-      />
-    ),
-    description: "2nd place on Filecoin Track",
-  },
-  {
-    id: 2,
-    title: "Hackanova 4.0 Finalist",
-    icon: (
-      <Trophy
-        className="w-5 h-5 text-red-600"
-        strokeWidth={2.5}
-        aria-hidden="true"
-      />
-    ),
-    description: "Top finalist — 300+ teams",
-  },
-  {
-    id: 3,
-    title: "Mind's Eye Winner",
-    icon: (
-      <Award
-        className="w-5 h-5 text-yellow-500"
-        strokeWidth={2.5}
-        aria-hidden="true"
-      />
-    ),
-    description: "1st place · EdTech",
-  },
-  {
-    id: 4,
-    title: "LeetCode — 300+",
-    icon: (
-      <Zap
-        className="w-5 h-5 text-violet-500"
-        strokeWidth={2.5}
-        aria-hidden="true"
-      />
-    ),
-    description: "300+ problems solved",
-  },
-];
+import { getAchievementsData } from "@/lib/data/achievements";
 
 const AchievementsCard = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const nextProject = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % Achievements.length);
-  };
-
-  const prevProject = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? Achievements.length - 1 : prevIndex - 1
-    );
-  };
-
-  const currentProject = Achievements[currentIndex];
+  const achievements = useMemo(
+    () =>
+      getAchievementsData({
+        ethglobal: (
+          <Code
+            className="w-5 h-5 text-indigo-500"
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+        ),
+        hackanova: (
+          <Trophy
+            className="w-5 h-5 text-red-600"
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+        ),
+        mindsEye: (
+          <Award
+            className="w-5 h-5 text-yellow-500"
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+        ),
+        leetcode: (
+          <Zap
+            className="w-5 h-5 text-violet-500"
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+        ),
+      }),
+    []
+  );
 
   return (
     <motion.div
@@ -107,7 +78,7 @@ const AchievementsCard = () => {
 
         {/* Achievements List */}
         <div className="flex-1 overflow-hidden relative space-y-4">
-          {Achievements.map((achievement, index) => (
+          {achievements.map((achievement, index) => (
             <AnimatePresence initial={false} key={achievement.id}>
               <motion.div
                 className="flex items-center justify-between p-1 px-4 bg-white/10 backdrop-blur-md rounded-lg shadow-lg transition-all duration-300"

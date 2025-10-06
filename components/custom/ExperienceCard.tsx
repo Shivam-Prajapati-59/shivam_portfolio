@@ -2,26 +2,7 @@ import { Briefcase } from "lucide-react";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
-
-const experiences = [
-  {
-    title: "Superdev Fellowship",
-    duration: "July 2025 - Present",
-    company: "",
-    location: "",
-    description:
-      "Currently building projects in Rust, Anchor, and Solana to gain more knowledge about decentralized application development.",
-  },
-  // Add more experience objects if needed
-  {
-    title: "Full Stack Intern",
-    duration: "April 2025 - July 2025",
-    company: "Uknowva HRMS",
-    location: "Mumbai, India",
-    description:
-      "During my internship, I worked on web applications using Next.js and Node.js. Tested and calibrated the OCR models for accuracy and speed, improving recognition reliability of documents in real-world environments.",
-  },
-];
+import { EXPERIENCES } from "@/lib/data/experience";
 
 const ExperienceCard = () => {
   const { theme } = useTheme();
@@ -97,7 +78,7 @@ const ExperienceCard = () => {
           </motion.h3>
         </motion.div>
 
-        {experiences.map((exp, index) => (
+        {EXPERIENCES.map((exp, index) => (
           <motion.div
             key={index}
             className="flex-1 mt-4"
@@ -149,7 +130,7 @@ const ExperienceCard = () => {
             >
               {exp.description}
             </motion.p>
-            {index !== experiences.length - 1 && (
+            {index !== EXPERIENCES.length - 1 && (
               <motion.hr
                 className="my-4 border-t border-gray-300"
                 initial={{ scaleX: 0 }}

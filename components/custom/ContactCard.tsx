@@ -1,39 +1,43 @@
-import { FileText, Github, Linkedin, Mail, Twitter, User } from "lucide-react";
-import React from "react";
+import { FileText, Github, Linkedin, Mail, Twitter } from "lucide-react";
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
+import { SOCIAL_LINKS } from "@/lib/constants";
 
 const ContactCard = () => {
-  const socialLinks = [
-    {
-      icon: Linkedin,
-      href: "https://www.linkedin.com/in/shivam-prajapati12/",
-      color: "text-blue-400",
-      hoverColor: "hover:text-blue-300",
-      label: "LinkedIn",
-    },
-    {
-      icon: Twitter,
-      href: "https://x.com/Shivamp69_",
-      color: "text-blue-400",
-      hoverColor: "hover:text-blue-300",
-      label: "Twitter/X",
-    },
-    {
-      icon: Github,
-      href: "https://github.com/Shivam-Prajapati-59",
-      color: "text-blue-400",
-      hoverColor: "hover:text-blue-300",
-      label: "GitHub",
-    },
-    {
-      icon: FileText,
-      href: "https://drive.google.com/file/d/1Hk4cZfMs3ZXc78CjqX6tLm2gCe53I8br/view?usp=sharing",
-      color: "text-green-500",
-      hoverColor: "hover:text-green-400",
-      label: "Resume",
-      isResume: true,
-    },
-  ];
+  const socialLinks = useMemo(
+    () => [
+      {
+        icon: Linkedin,
+        href: SOCIAL_LINKS.LINKEDIN,
+        color: "text-blue-400",
+        hoverColor: "hover:text-blue-300",
+        label: "LinkedIn",
+      },
+      {
+        icon: Twitter,
+        href: SOCIAL_LINKS.TWITTER,
+        color: "text-blue-400",
+        hoverColor: "hover:text-blue-300",
+        label: "Twitter/X",
+      },
+      {
+        icon: Github,
+        href: SOCIAL_LINKS.GITHUB,
+        color: "text-blue-400",
+        hoverColor: "hover:text-blue-300",
+        label: "GitHub",
+      },
+      {
+        icon: FileText,
+        href: SOCIAL_LINKS.RESUME,
+        color: "text-green-500",
+        hoverColor: "hover:text-green-400",
+        label: "Resume",
+        isResume: true,
+      },
+    ],
+    []
+  );
 
   return (
     <motion.div

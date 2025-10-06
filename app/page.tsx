@@ -1,136 +1,39 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import GridContainer from "@/components/custom/GridContainer";
 import { ThemedBackground } from "@/components/ui/themed-background";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
+import { useLoadingProgress } from "@/hooks/useLoadingProgress";
+import { ANIMATION, LOADING_TEXTS } from "@/lib/constants";
+import { randomBetween } from "@/lib/utils";
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadingProgress, setLoadingProgress] = useState(0);
-  const [loadingText, setLoadingText] = useState("Initializing...");
+  const {
+    isLoading,
+    progress: loadingProgress,
+    loadingText,
+  } = useLoadingProgress({
+    minLoadTime: ANIMATION.LOADING_MIN_TIME,
+    updateInterval: ANIMATION.LOADING_UPDATE_INTERVAL,
+    loadingTexts: LOADING_TEXTS,
+  });
+
   const [isClient, setIsClient] = useState(false);
 
-  // Generate consistent particle positions
-  const [particles, setParticles] = useState<
-    Array<{
-      left: number;
-      top: number;
-      delay: number;
-      duration: number;
-    }>
-  >([]);
+  // Generate consistent particle positions with useMemo
+  const particles = useMemo(
+    () =>
+      Array.from({ length: 20 }, () => ({
+        left: randomBetween(0, 100),
+        top: randomBetween(0, 100),
+        delay: randomBetween(0, 3),
+        duration: randomBetween(2, 4),
+      })),
+    []
+  );
 
   useEffect(() => {
     setIsClient(true);
-
-    // Generate particles only on client side
-    const particleData = Array.from({ length: 20 }, (_, i) => ({
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      delay: Math.random() * 3,
-      duration: 2 + Math.random() * 2,
-    }));
-    setParticles(particleData);
-
-    let progress = 0;
-    let textIndex = 0;
-    const loadingTexts = [
-      "Initializing...",
-      "Loading components...",
-      "Preparing assets...",
-      "Loading images...",
-      "Almost ready...",
-      "Finalizing...",
-    ];
-
-    // Simulate realistic loading with different phases
-    const updateProgress = () => {
-      if (progress < 100) {
-        // Different loading speeds for different phases
-        let increment;
-        if (progress < 20) increment = Math.random() * 8 + 2; // Fast start
-        else if (progress < 60) increment = Math.random() * 6 + 1; // Medium
-        else if (progress < 90) increment = Math.random() * 4 + 0.5; // Slow
-        else increment = Math.random() * 2 + 0.2; // Very slow near end
-
-        progress = Math.min(progress + increment, 100);
-        setLoadingProgress(progress);
-
-        // Update loading text based on progress
-        const newTextIndex = Math.min(
-          Math.floor((progress / 100) * loadingTexts.length),
-          loadingTexts.length - 1
-        );
-        if (newTextIndex !== textIndex) {
-          textIndex = newTextIndex;
-          setLoadingText(loadingTexts[textIndex]);
-        }
-
-        if (progress >= 100) {
-          setLoadingText("Ready!");
-          setTimeout(() => {
-            setIsLoading(false);
-          }, 500);
-        }
-      }
-    };
-
-    const interval = setInterval(updateProgress, 100);
-
-    // Handle actual page load
-    const handlePageLoad = () => {
-      // Ensure minimum loading time for UX
-      const minLoadTime = 2000; // 2 seconds minimum
-      const startTime = Date.now();
-
-      const finishLoading = () => {
-        const elapsed = Date.now() - startTime;
-        const remainingTime = Math.max(0, minLoadTime - elapsed);
-
-        setTimeout(() => {
-          progress = 100;
-          setLoadingProgress(100);
-          setLoadingText("Ready!");
-          setTimeout(() => setIsLoading(false), 300);
-        }, remainingTime);
-      };
-
-      // Check if all images are loaded
-      const images = document.querySelectorAll("img");
-      let loadedImages = 0;
-      const totalImages = images.length;
-
-      if (totalImages === 0) {
-        finishLoading();
-        return;
-      }
-
-      const checkAllLoaded = () => {
-        loadedImages++;
-        if (loadedImages >= totalImages) {
-          finishLoading();
-        }
-      };
-
-      images.forEach((img) => {
-        if (img.complete) {
-          checkAllLoaded();
-        } else {
-          img.addEventListener("load", checkAllLoaded);
-          img.addEventListener("error", checkAllLoaded);
-        }
-      });
-    };
-
-    if (document.readyState === "complete") {
-      handlePageLoad();
-    } else {
-      window.addEventListener("load", handlePageLoad);
-    }
-
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener("load", handlePageLoad);
-    };
   }, []);
 
   if (isLoading) {
@@ -223,96 +126,98 @@ export default function Home() {
   }
 
   return (
-    <div className="animate-[fadeIn_0.8s_ease-out_forwards] opacity-0 overflow-x-hidden">
-      <ThemedBackground
-        alt="Village background"
-        className="h-screen w-screen"
-        transitionDuration={4000}
-        showThemeToggle={true}
-        themeTogglePosition="top-right"
-      >
-        {/* Gradient overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20 z-10 pointer-events-none" />
+    <ErrorBoundary>
+      <div className="animate-[fadeIn_0.8s_ease-out_forwards] opacity-0 overflow-x-hidden">
+        <ThemedBackground
+          alt="Village background"
+          className="h-screen w-screen"
+          transitionDuration={ANIMATION.THEME_TRANSITION}
+          showThemeToggle={true}
+          themeTogglePosition="top-right"
+        >
+          {/* Gradient overlay for better text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20 z-10 pointer-events-none" />
 
-        {/* Scrollable content overlay with hidden scrollbar */}
-        <div className="absolute inset-0 z-20 overflow-y-auto overflow-x-hidden scrollbar-hide">
-          <div className="min-h-full flex items-start justify-center lg:px-30 lg:py-5 md:px-3 md:py-3 px-2 py-2">
-            {/* Grid Container of Cards */}
-            <GridContainer />
+          {/* Scrollable content overlay with hidden scrollbar */}
+          <div className="absolute inset-0 z-20 overflow-y-auto overflow-x-hidden scrollbar-hide">
+            <div className="min-h-full flex items-start justify-center lg:px-30 lg:py-5 md:px-3 md:py-3 px-2 py-2">
+              {/* Grid Container of Cards */}
+              <GridContainer />
+            </div>
           </div>
-        </div>
 
-        <style jsx>{`
-          .scrollbar-hide {
-            /* Hide scrollbar for Chrome, Safari and Opera */
-            -webkit-scrollbar: none;
-            /* Hide scrollbar for IE, Edge and Firefox */
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-          }
-
-          @keyframes fadeIn {
-            from {
-              opacity: 0;
-              transform: translateY(10px);
+          <style jsx>{`
+            .scrollbar-hide {
+              /* Hide scrollbar for Chrome, Safari and Opera */
+              -webkit-scrollbar: none;
+              /* Hide scrollbar for IE, Edge and Firefox */
+              -ms-overflow-style: none;
+              scrollbar-width: none;
             }
-            to {
-              opacity: 1;
-              transform: translateY(0);
+
+            @keyframes fadeIn {
+              from {
+                opacity: 0;
+                transform: translateY(10px);
+              }
+              to {
+                opacity: 1;
+                transform: translateY(0);
+              }
             }
-          }
 
-          .animate-reverse {
-            animation-direction: reverse;
-          }
-        `}</style>
+            .animate-reverse {
+              animation-direction: reverse;
+            }
+          `}</style>
 
-        {/* Structured Data for SEO */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Shivam Prajapati",
-              jobTitle: "Full Stack Developer",
-              description:
-                "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies",
-              url: "https://www.theshivam.tech/",
-              sameAs: [
-                "https://github.com/Shivam-Prajapati-59",
-                "https://linkedin.com/in/shivam-prajapati12",
-                "https://x.com/Shivamp69_",
-              ],
-              knowsAbout: [
-                "React",
-                "Next.js",
-                "JavaScript",
-                "TypeScript",
-                "Node.js",
-                "Full Stack Development",
-                "Web Development",
-                "Software Engineering",
-              ],
-              alumniOf: {
-                "@type": "EducationalOrganization",
-                name: "Your University/College Name",
-              },
-              hasOccupation: {
-                "@type": "Occupation",
-                name: "Full Stack Developer",
-                occupationalCategory: "15-1254.00",
+          {/* Structured Data for SEO */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: "Shivam Prajapati",
+                jobTitle: "Full Stack Developer",
                 description:
-                  "Develops both front-end and back-end portions of websites and web applications",
-              },
-              mainEntityOfPage: {
-                "@type": "WebPage",
-                "@id": "https://www.theshivam.tech/",
-              },
-            }),
-          }}
-        />
-      </ThemedBackground>
-    </div>
+                  "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies",
+                url: "https://www.theshivam.tech/",
+                sameAs: [
+                  "https://github.com/Shivam-Prajapati-59",
+                  "https://linkedin.com/in/shivam-prajapati12",
+                  "https://x.com/Shivamp69_",
+                ],
+                knowsAbout: [
+                  "React",
+                  "Next.js",
+                  "JavaScript",
+                  "TypeScript",
+                  "Node.js",
+                  "Full Stack Development",
+                  "Web Development",
+                  "Software Engineering",
+                ],
+                alumniOf: {
+                  "@type": "EducationalOrganization",
+                  name: "Your University/College Name",
+                },
+                hasOccupation: {
+                  "@type": "Occupation",
+                  name: "Full Stack Developer",
+                  occupationalCategory: "15-1254.00",
+                  description:
+                    "Develops both front-end and back-end portions of websites and web applications",
+                },
+                mainEntityOfPage: {
+                  "@type": "WebPage",
+                  "@id": "https://www.theshivam.tech/",
+                },
+              }),
+            }}
+          />
+        </ThemedBackground>
+      </div>
+    </ErrorBoundary>
   );
 }

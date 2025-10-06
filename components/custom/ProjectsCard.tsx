@@ -3,61 +3,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
-  Code,
   ExternalLink,
   FolderSymlink,
   Github,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-
-const Projects = [
-  {
-    id: 1,
-    title: "Intelli-Mind",
-    image: "/new_assets/intelli-mind.png",
-    description:
-      "A practice interview platform with AI,coding interview questions, real-time problem-solving, and customized feedback.",
-    techStack: [
-      "Next.js",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "CodeMirror",
-      "Piston API",
-    ],
-    liveLink: "https://intelli-mind.vercel.app/",
-    githubRepo: "https://github.com/Shivam-Prajapati-59/Intelli-Mind",
-  },
-  {
-    id: 2,
-    title: "Neurexa Landing Page",
-    image: "/Neurexa.png",
-    description:
-      "A Web Agency landing page showcasing services and portfolio with a modern design.",
-    techStack: ["Next.js", "Tailwind CSS", "framer-motion", "Typescript"],
-    liveLink: "https://neurexa-landing.vercel.app/",
-    githubRepo: "https://github.com/Shivam-Prajapati-59/Neurexa_Landing",
-  },
-  {
-    id: 3,
-    title: "Hive Docs",
-    image: "/new_assets/hive-docs.png",
-    description:
-      "A real-time collaborative document editing platform with integrated chat features, allowing multiple users to work simultaneously.",
-    techStack: ["Next.js", "Tailwind CSS", "Live Blocks", "Lexical Editor"],
-    liveLink: "https://hive-docs-five.vercel.app/",
-    githubRepo: "https://github.com/Shivam-Prajapati-59/Hive-Docs",
-  },
-  {
-    id: 4,
-    title: "ED Stock",
-    image: "/new_assets/Ed-stock.png",
-    description:
-      "An inventory management tool that leverages data analytics to provide insights on inventory trends.",
-    techStack: ["React.js", "Redux", "Tailwind CSS", "Recharts", "Node.js"],
-    liveLink: "https://www.youtube.com/watch?v=VuHT1SOv68o&t=5s",
-    githubRepo: "https://github.com/Shivam-Prajapati-59/Mumb_hacksFinal",
-  },
-];
+import { PROJECTS } from "@/lib/data/projects";
+import Image from "next/image";
 
 const ProjectsCard = () => {
   const { theme } = useTheme();
@@ -66,12 +18,12 @@ const ProjectsCard = () => {
   const [isHovering, setIsHovering] = React.useState(false);
 
   const nextProject = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % Projects.length);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % PROJECTS.length);
   };
 
   const prevProject = () => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? Projects.length - 1 : prevIndex - 1
+      prevIndex === 0 ? PROJECTS.length - 1 : prevIndex - 1
     );
   };
 
@@ -85,7 +37,7 @@ const ProjectsCard = () => {
   // Only show hover effect in light mode
   const isLightMode = theme === "light";
 
-  const currentProject = Projects[currentIndex];
+  const currentProject = PROJECTS[currentIndex];
 
   return (
     <div
@@ -161,17 +113,24 @@ const ProjectsCard = () => {
               style={{ height: "11rem" }} /* Add fixed height */
             >
               <AnimatePresence mode="wait">
-                <motion.img
+                <motion.div
                   key={`project-image-${currentIndex}`}
-                  src={currentProject.image}
-                  alt={currentProject.title}
-                  className="w-full h-44 object-cover rounded-lg shadow-lg absolute top-0 left-0" /* Added absolute positioning */
+                  className="w-full h-44 rounded-lg shadow-lg absolute top-0 left-0 overflow-hidden"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
                   whileHover={{ scale: 1.02 }}
-                />
+                >
+                  <Image
+                    src={currentProject.image}
+                    alt={currentProject.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    priority={currentIndex === 0}
+                  />
+                </motion.div>
               </AnimatePresence>
 
               {/* Project Links Overlay */}
@@ -297,7 +256,7 @@ const ProjectsCard = () => {
 
                 {/* Indicators */}
                 <div className="flex gap-2">
-                  {Projects.map((_, index) => (
+                  {PROJECTS.map((_, index: number) => (
                     <motion.button
                       key={index}
                       onClick={() => setCurrentIndex(index)}

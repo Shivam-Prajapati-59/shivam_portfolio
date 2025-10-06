@@ -1,35 +1,20 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { motion, easeOut, easeInOut } from "framer-motion";
 import { Swords, Server, FileJson, Bug, PaletteIcon } from "lucide-react";
-
-const skillsData = [
-  {
-    name: "Frontend",
-    icon: <PaletteIcon className="w-4 h-5 text-pink-600" />,
-    skills: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
-    bgColor: "bg-blue-500/10",
-  },
-  {
-    name: "Backend",
-    icon: <Server className="w-4 h-5 text-cyan-600" />,
-    skills: ["Node.js", "Express", "MongoDB", "PostgreSQL"],
-    bgColor: "bg-red-500/10",
-  },
-  {
-    name: "Language",
-    icon: <FileJson className="w-4 h-5 text-indigo-600" />,
-    skills: ["C++", "Solidity", "TypeScript", "Rust"],
-    bgColor: "bg-yellow-500/10",
-  },
-  {
-    name: "DevOps",
-    icon: <Bug className="w-4 h-5 text-amber-600" />,
-    skills: ["Docker", "Vercel", "CI/CD"],
-    bgColor: "bg-yellow-500/10",
-  },
-];
+import { getSkillsData } from "@/lib/data/skills";
 
 const SkillsCard = () => {
+  const skillsData = useMemo(
+    () =>
+      getSkillsData({
+        frontend: <PaletteIcon className="w-4 h-5 text-pink-600" />,
+        backend: <Server className="w-4 h-5 text-cyan-600" />,
+        language: <FileJson className="w-4 h-5 text-indigo-600" />,
+        devops: <Bug className="w-4 h-5 text-amber-600" />,
+      }),
+    []
+  );
+
   // Samurai sword slash animation variants
   const slashVariants = {
     hidden: {

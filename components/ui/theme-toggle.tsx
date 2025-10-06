@@ -4,6 +4,8 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAudio } from "@/hooks/useAudio";
+import { AUDIO } from "@/lib/constants";
 
 interface ThemeToggleProps {
   onToggle?: (x: number, y: number) => void;
@@ -11,19 +13,13 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ onToggle }: ThemeToggleProps) {
   const [mounted, setMounted] = useState(false);
-
   const { theme, setTheme, resolvedTheme } = useTheme();
 
-  // Create audio element ref for the sound effect
-  const audioRef = useState(() => {
-    if (typeof window !== "undefined") {
-      const audio = new Audio("/new_assets/samurai.mp3");
-      audio.volume = 0.5; // Set volume to 50%
-      audio.playbackRate = 0.75;
-      return audio;
-    }
-    return null;
-  })[0];
+  // Use custom audio hook
+  const { play: playThemeSound } = useAudio(AUDIO.THEME_TOGGLE_PATH, {
+    volume: AUDIO.THEME_TOGGLE_VOLUME,
+    playbackRate: AUDIO.THEME_TOGGLE_PLAYBACK_RATE,
+  });
 
   useEffect(() => {
     setMounted(true);
@@ -57,16 +53,9 @@ export function ThemeToggle({ onToggle }: ThemeToggleProps) {
     const y = rect.top + rect.height / 2;
 
     // Play sound effect when theme is toggled
-    if (audioRef) {
-      audioRef.currentTime = 0; // Reset to start in case it's still playing
-      audioRef.play().catch((error) => {
-        // Handle autoplay restrictions gracefully
-        console.log("Audio playback failed:", error);
-      });
-    }
+    playThemeSound();
 
     // Call onToggle before changing theme for proper transition origin
-
     if (onToggle) {
       onToggle(x, y);
     }
