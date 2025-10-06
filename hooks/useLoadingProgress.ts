@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 interface UseLoadingProgressOptions {
   minLoadTime?: number;
@@ -25,22 +25,31 @@ export function useLoadingProgress(options: UseLoadingProgressOptions = {}) {
   const [isLoading, setIsLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [loadingText, setLoadingText] = useState(loadingTexts[0]);
+  const pageLoadedRef = useRef(false);
+  const startTimeRef = useRef(Date.now());
 
   useEffect(() => {
     let currentProgress = 0;
     let textIndex = 0;
+    let intervalId: NodeJS.Timeout;
 
     const updateProgress = () => {
       if (currentProgress < 100) {
         // Different loading speeds for different phases
         let increment;
-        if (currentProgress < 20)
+        if (currentProgress < 20) {
           increment = Math.random() * 8 + 2; // Fast start
-        else if (currentProgress < 60)
+        } else if (currentProgress < 60) {
           increment = Math.random() * 6 + 1; // Medium
-        else if (currentProgress < 90)
+        } else if (currentProgress < 85) {
           increment = Math.random() * 4 + 0.5; // Slow
-        else increment = Math.random() * 2 + 0.2; // Very slow near end
+        } else if (!pageLoadedRef.current) {
+          // Slow down near the end if page hasn't loaded yet
+          increment = Math.random() * 0.5 + 0.1;
+        } else {
+          // Speed up to 100 once page is loaded
+          increment = Math.random() * 5 + 2;
+        }
 
         currentProgress = Math.min(currentProgress + increment, 100);
         setProgress(currentProgress);
@@ -54,31 +63,35 @@ export function useLoadingProgress(options: UseLoadingProgressOptions = {}) {
           textIndex = newTextIndex;
           setLoadingText(loadingTexts[textIndex]);
         }
+
+        // If we've reached 100%, ensure we show "Ready!" and hide loading
+        if (currentProgress >= 100) {
+          setProgress(100);
+          setLoadingText("Ready!");
+
+          // Wait for minimum load time, then hide
+          const elapsed = Date.now() - startTimeRef.current;
+          const remainingTime = Math.max(0, minLoadTime - elapsed);
+
+          setTimeout(() => {
+            setTimeout(() => {
+              setIsLoading(false);
+            }, 500); // Extra delay to show 100% completion
+          }, remainingTime);
+        }
       }
     };
 
-    const interval = setInterval(updateProgress, updateInterval);
+    intervalId = setInterval(updateProgress, updateInterval);
 
     const handlePageLoad = () => {
-      const startTime = Date.now();
-
-      const finishLoading = () => {
-        const elapsed = Date.now() - startTime;
-        const remainingTime = Math.max(0, minLoadTime - elapsed);
-
-        setTimeout(() => {
-          setProgress(100);
-          setLoadingText("Ready!");
-          setTimeout(() => setIsLoading(false), 300);
-        }, remainingTime);
-      };
+      pageLoadedRef.current = true;
 
       // Check if all images are loaded
       const images = document.querySelectorAll("img");
       const totalImages = images.length;
 
       if (totalImages === 0) {
-        finishLoading();
         return;
       }
 
@@ -86,7 +99,7 @@ export function useLoadingProgress(options: UseLoadingProgressOptions = {}) {
       const checkAllLoaded = () => {
         loadedImages++;
         if (loadedImages >= totalImages) {
-          finishLoading();
+          pageLoadedRef.current = true;
         }
       };
 
@@ -107,7 +120,7 @@ export function useLoadingProgress(options: UseLoadingProgressOptions = {}) {
     }
 
     return () => {
-      clearInterval(interval);
+      if (intervalId) clearInterval(intervalId);
       window.removeEventListener("load", handlePageLoad);
     };
   }, [minLoadTime, updateInterval, loadingTexts]);

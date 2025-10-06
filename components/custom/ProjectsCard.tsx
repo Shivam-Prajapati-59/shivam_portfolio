@@ -12,10 +12,15 @@ import { PROJECTS } from "@/lib/data/projects";
 import Image from "next/image";
 
 const ProjectsCard = () => {
-  const { theme } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
   const [currentIndex, setCurrentIndex] = React.useState(0);
   const [mousePosition, setMousePosition] = React.useState({ x: 50, y: 50 });
   const [isHovering, setIsHovering] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const nextProject = () => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % PROJECTS.length);
@@ -34,8 +39,9 @@ const ProjectsCard = () => {
     setMousePosition({ x, y });
   };
 
-  // Only show hover effect in light mode
-  const isLightMode = theme === "light";
+  // Use resolvedTheme for more reliable theme detection
+  const currentTheme = mounted ? resolvedTheme || theme : "dark";
+  const isLightMode = currentTheme === "light";
 
   const currentProject = PROJECTS[currentIndex];
 
@@ -177,9 +183,7 @@ const ProjectsCard = () => {
                 <AnimatePresence mode="wait">
                   <motion.h4
                     key={`project-title-${currentIndex}`} // Ensure unique key
-                    className={`text-xl font-bold ${
-                      isLightMode ? "text-gray-900" : "text-white"
-                    }`}
+                    className="text-xl font-bold text-white"
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 10 }}
@@ -193,9 +197,7 @@ const ProjectsCard = () => {
               <AnimatePresence mode="wait">
                 <motion.p
                   key={`project-description-${currentIndex}`}
-                  className={`mb-4 text-sm leading-relaxed font-medium ${
-                    isLightMode ? "text-gray-800" : "text-white"
-                  }`}
+                  className="mb-4 text-sm leading-relaxed font-medium text-white"
                   initial={{ opacity: 0 }} /* Changed from y:10 */
                   animate={{ opacity: 1 }} /* Removed y animation */
                   exit={{ opacity: 0 }} /* Changed from y:-10 */
@@ -221,11 +223,7 @@ const ProjectsCard = () => {
                     {currentProject.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className={`px-2 py-1 text-xs rounded-md backdrop-blur-sm border shadow-sm ${
-                          isLightMode
-                            ? "bg-gray-900/10 text-gray-900 border-gray-900/20"
-                            : "bg-white/10 text-white border-white/20"
-                        }`}
+                        className="px-2 py-1 text-xs rounded-md backdrop-blur-sm border shadow-sm bg-white/10 text-white border-white/20"
                       >
                         {tech}
                       </span>
