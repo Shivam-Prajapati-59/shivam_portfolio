@@ -21,7 +21,7 @@ const GithubMap = () => {
           <GithubIcon className="w-5 h-5 text-gray-800" strokeWidth={2.5} />
         </motion.div>
         <motion.h3
-          className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-wider truncate"
+          className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-gray-50 tracking-wider truncate"
           style={{
             textShadow:
               "0 0 10px rgba(255, 191, 0, 0.7), 1px 1px 2px rgba(0, 0, 0, 0.8)",
@@ -30,7 +30,7 @@ const GithubMap = () => {
           whileHover={{ scale: 1.02 }}
           transition={{ type: "spring", stiffness: 300 }}
         >
-          GitHub Contributions
+          GitHub Contributions :
         </motion.h3>
       </motion.div>
       <GitHubCalendar username="Shivam-Prajapati-59" />

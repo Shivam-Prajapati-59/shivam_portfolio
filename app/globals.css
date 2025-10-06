@@ -121,7 +121,27 @@
   }
 }
 
-/* Add to your globals.css */
+/* Smooth theme transition improvements */
+@layer utilities {
+  /* Smooth color transitions for themed elements */
+  html {
+    transition: background-color 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Prevent layout shift during theme transitions */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Smooth text color transition - only for .text-white */
+  .text-white {
+    transition: color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+      text-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* GitHub contributions heatmap styling */
 .contributions-heatmap {
   overflow-x: auto;
 }
@@ -134,9 +154,19 @@
 .contributions-heatmap .react-calendar-heatmap text {
   fill: #9ca3af;
   font-size: 10px;
+  transition: fill 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .contributions-heatmap .react-calendar-heatmap text {
+  fill: #d1d5db;
 }
 
 .contributions-heatmap .react-calendar-heatmap rect:hover {
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+.dark .contributions-heatmap .react-calendar-heatmap rect:hover {
   stroke: #ffffff;
   stroke-width: 1px;
 }

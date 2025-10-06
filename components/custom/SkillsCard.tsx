@@ -5,26 +5,26 @@ import { Swords, Server, FileJson, Bug, PaletteIcon } from "lucide-react";
 const skillsData = [
   {
     name: "Frontend",
-    icon: <PaletteIcon className="w-4 h-5 text-pink-400" />,
+    icon: <PaletteIcon className="w-4 h-5 text-pink-600" />,
     skills: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
     bgColor: "bg-blue-500/10",
   },
   {
     name: "Backend",
-    icon: <Server className="w-4 h-5 text-cyan-300" />,
+    icon: <Server className="w-4 h-5 text-cyan-600" />,
     skills: ["Node.js", "Express", "MongoDB", "PostgreSQL"],
     bgColor: "bg-red-500/10",
   },
   {
     name: "Language",
-    icon: <FileJson className="w-4 h-5 text-indigo-400" />,
-    skills: ["C++", "JavaScript", "TypeScript", "Rust"],
+    icon: <FileJson className="w-4 h-5 text-indigo-600" />,
+    skills: ["C++", "Solidity", "TypeScript", "Rust"],
     bgColor: "bg-yellow-500/10",
   },
   {
     name: "DevOps",
-    icon: <Bug className="w-4 h-5 text-amber-300" />,
-    skills: ["Docker", "Vercel", "AWS", "CI/CD"],
+    icon: <Bug className="w-4 h-5 text-amber-600" />,
+    skills: ["Docker", "Vercel", "CI/CD"],
     bgColor: "bg-yellow-500/10",
   },
 ];
@@ -162,7 +162,7 @@ const SkillsCard = () => {
           </motion.div>
 
           <motion.h3
-            className="text-4xl font-bold text-white tracking-wide"
+            className="text-4xl font-bold text-gray-50 tracking-wide"
             style={{
               textShadow:
                 "0 0 8px rgba(239, 68, 68, 0.6), 1px 1px 2px rgba(0, 0, 0, 0.7)",
@@ -173,7 +173,7 @@ const SkillsCard = () => {
                 "0 0 15px rgba(239, 68, 68, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.8)",
             }}
           >
-            Skills
+            Skills :
           </motion.h3>
         </motion.div>
 

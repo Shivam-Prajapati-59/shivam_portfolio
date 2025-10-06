@@ -23,17 +23,18 @@ const AboutMeCard = () => {
             <User className="w-6 h-6 text-blue-800" strokeWidth={2.5} />
           </motion.div>
           <motion.h3
-            className="text-4xl font-extrabold text-white tracking-wider"
+            className="text-4xl font-extrabold text-gray-50 tracking-wider"
             style={{
               textShadow:
-                "0 0 10px rgba(16, 185, 129, 0.7), 1px 1px 2px rgba(0, 0, 0, 0.8)",
-              filter: "contrast(1.3) brightness(1.2)",
+                "0 0 8px rgba(59,130,246,0.6), 0 2px 12px rgba(37,99,235,0.18), 1px 1px 2px rgba(0,0,0,0.6)",
+              // blue-500 glow + subtle blue-600 depth
+              filter: "contrast(1.2) brightness(1.1)",
             }}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           >
-            About Me
+            About Me :
           </motion.h3>
         </motion.div>
 
@@ -46,7 +47,7 @@ const AboutMeCard = () => {
         >
           {[
             { text: "Full stack Developer", color: "#87CEEB" },
-            { text: "Member @superteam India", color: "#FFB347" },
+            { text: "@ETHGlobal 2025 FileCoin Track Winner", color: "#FFB347" },
             { text: "Based in Mumbai, India", color: "#FFB6C1" },
             {
               text: "Builds scalable apps with React, Next, Node",
@@ -60,7 +61,7 @@ const AboutMeCard = () => {
           ].map(({ text, color }, index) => (
             <motion.p
               key={index}
-              className="font-semibold break-words text-xl transition-all duration-300"
+              className="font-semibold break-words text-[1.29rem] transition-all duration-300"
               style={{
                 color,
                 textShadow: `0 0 6px ${color}66, 1px 1px 2px rgba(0, 0, 0, 0.6)`,

@@ -35,7 +35,7 @@ const GridContainer = () => {
               こんにちは！私は〇〇です。
             </motion.p>
             <motion.h1
-              className="text-4xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-wide sm:tracking-wider lg:tracking-widest text-white uppercase flex items-center justify-start break-words"
+              className="text-4xl sm:text-2xl md:text-3xl lg:text-[2.7rem] font-extrabold tracking-wide sm:tracking-wider lg:tracking-widest text-gray-100 uppercase flex items-center justify-start break-words"
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
@@ -79,7 +79,7 @@ const GridContainer = () => {
           </div>
 
           {/* Box 4 - Projects */}
-          <div className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-5 row-span-2 sm:row-span-1 lg:row-span-8 backdrop-blur-[1.5px] bg-white/3 border border-white/15 p-3 sm:p-4 lg:p-6 rounded-lg sm:rounded-xl shadow-2xl hover:bg-white/8 transition-all duration-300 relative overflow-hidden min-h-[250px] sm:min-h-[300px] lg:min-h-auto">
+          <div className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-5 row-span-2 sm:row-span-1 lg:row-span-8 backdrop-blur-[1.5px] bg-white/3 border border-white/15 rounded-lg sm:rounded-xl shadow-2xl hover:bg-white/8 transition-all duration-300 relative overflow-hidden min-h-[250px] sm:min-h-[300px] lg:min-h-auto">
             <div className="absolute inset-0 bg-gradient-to-br from-green-500/3 to-teal-600/3"></div>
             <div className="relative z-10">
               <ProjectsCard />
@@ -87,7 +87,7 @@ const GridContainer = () => {
           </div>
 
           {/* Box 5 - Experience */}
-          <div className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-4 row-span-2 sm:row-span-1 lg:row-span-8 backdrop-blur-[1.5px] bg-white/3 border border-white/15 p-3 sm:p-4 lg:p-6 rounded-lg sm:rounded-xl shadow-2xl hover:bg-white/8 transition-all duration-300 relative overflow-hidden min-h-[250px] sm:min-h-[300px] lg:min-h-auto">
+          <div className="col-span-2 sm:col-span-3 md:col-span-5 lg:col-span-4 row-span-2 sm:row-span-1 lg:row-span-8 backdrop-blur-[1.5px] bg-white/3 border border-white/15 rounded-lg sm:rounded-xl shadow-2xl hover:bg-white/8 transition-all duration-300 relative overflow-hidden min-h-[250px] sm:min-h-[300px] lg:min-h-auto">
             <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/3 to-orange-600/3"></div>
             <div className="relative z-10">
               <ExperienceCard />
@@ -141,7 +141,7 @@ const GridContainer = () => {
           <div className="col-span-2 sm:col-span-6 md:col-span-5 lg:col-span-4 row-span-1 lg:row-span-4 backdrop-blur-[1.5px] bg-white/3 border border-white/15 p-3 sm:p-4 lg:p-6 rounded-lg sm:rounded-xl lg:rounded-2xl shadow-2xl hover:bg-white/8 transition-all duration-300 relative overflow-hidden min-h-[150px] sm:min-h-[200px] lg:min-h-auto">
             <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/5 to-orange-600/5"></div>
             <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 h-full">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-50 drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]">
                 <span className="jp">さよなら</span>
                 <span className="en">Reebot.</span>
               </h1>

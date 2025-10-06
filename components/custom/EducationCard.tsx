@@ -46,10 +46,10 @@ const EducationCard = () => {
             </motion.div>
           </motion.div>
           <motion.h3
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-wider"
+            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-50 tracking-wider"
             style={{
               textShadow:
-                "0 0 10px rgba(16, 185, 129, 0.7), 1px 1px 2px rgba(0, 0, 0, 0.8)",
+                "0 0 8px rgba(6,95,70,0.6), 0 2px 12px rgba(6,95,70,0.18), 1px 1px 2px rgba(0,0,0,0.6)",
               filter: "contrast(1.3) brightness(1.2)",
             }}
             whileHover={{
@@ -59,7 +59,7 @@ const EducationCard = () => {
             }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            Education
+            Education:
           </motion.h3>
         </motion.div>
 
@@ -79,29 +79,21 @@ const EducationCard = () => {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.4 }}
-              whileHover={{
-                x: 5,
-                color: "#10b981",
-              }}
             >
               B.E in Information Technology
             </motion.span>
 
             <motion.span
-              className="block text-sm sm:text-base lg:text-lg text-gray-200 mt-1 "
+              className="block text-sm sm:text-base lg:text-lg text-white mt-1 "
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.5 }}
-              whileHover={{
-                x: 5,
-                color: "#ffffff",
-              }}
             >
               Thakur College of Engineering, Mumbai, India
             </motion.span>
 
             <motion.span
-              className="block text-sm sm:text-base lg:text-lg text-green-400 mt-4 font-bold italic"
+              className="block text-sm sm:text-base lg:text-lg text-green-600 mt-4 font-bold italic"
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.6 }}
