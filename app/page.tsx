@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
+import Image from "next/image";
 import GridContainer from "@/components/custom/GridContainer";
 import { ThemedBackground } from "@/components/ui/themed-background";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
@@ -60,65 +61,45 @@ export default function Home() {
           </div>
         )}
 
-        <div className="relative z-10 flex flex-col items-center space-y-8 max-w-sm w-full mx-4">
-          {/* Logo with pulse animation */}
-          <div className="flex flex-col items-center space-y-4">
-            <div className="relative">
-              <div className="w-16 h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-              <div
-                className="absolute inset-2 w-12 h-12 border-4 border-secondary/20 border-t-secondary rounded-full animate-spin"
-                style={{
-                  animationDirection: "reverse",
-                  animationDuration: "1.5s",
-                }}
-              />
-            </div>
-            <div className="text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent animate-pulse">
-              Portfolio
+        <div className="relative z-10 flex flex-col items-center justify-center space-y-6 max-w-md w-full mx-4">
+          {/* GIF Loader */}
+          <div className="flex flex-col items-center space-y-6">
+            <Image
+              src="/new_assets/newcodlaoder.gif"
+              alt="Loading..."
+              width={280}
+              height={280}
+              className="object-contain"
+              priority
+              unoptimized
+            />
+            <div className="text-2xl font-semibold text-foreground/90">
+              {loadingText}
             </div>
           </div>
 
-          {/* Enhanced progress bar */}
-          <div className="w-full space-y-4">
-            <div className="relative w-full h-3 bg-muted/50 rounded-full overflow-hidden backdrop-blur-sm border border-primary/10">
-              {/* Background gradient */}
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-secondary/10" />
-
-              {/* Progress fill with gradient */}
+          {/* Clean minimal progress bar */}
+          <div className="w-full space-y-3">
+            <div className="relative w-full h-2 bg-muted/30 rounded-full overflow-visible">
+              {/* White progress fill */}
               <div
-                className="relative h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-500 ease-out shadow-lg"
+                className="h-full bg-white rounded-full transition-all duration-300 ease-out shadow-sm"
                 style={{ width: `${loadingProgress}%` }}
-              >
-                {/* Shine effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse" />
-              </div>
-
-              {/* Progress indicator dot */}
+              />
+              {/* Progress indicator circle at the tip */}
               <div
-                className="absolute top-1/2 transform -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-2 border-background shadow-lg transition-all duration-500 ease-out"
+                className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full border-2 border-background shadow-lg transition-all duration-300 ease-out"
                 style={{
                   left: `calc(${loadingProgress}% - 8px)`,
-                  opacity: loadingProgress > 2 ? 1 : 0,
+                  opacity: loadingProgress > 0 ? 1 : 0,
                 }}
               />
             </div>
-
-            {/* Progress info */}
-            <div className="flex justify-between items-center text-sm">
-              <span className="text-muted-foreground font-medium animate-pulse">
-                {loadingText}
-              </span>
-              <span className="text-primary font-bold tabular-nums">
+            <div className="text-center">
+              <span className="text-sm font-semibold text-foreground/80 tabular-nums">
                 {Math.round(loadingProgress)}%
               </span>
             </div>
-          </div>
-
-          {/* Loading tips or quotes */}
-          <div className="text-center space-y-2">
-            <p className="text-xs text-muted-foreground/80 animate-pulse">
-              Crafting amazing experiences...
-            </p>
           </div>
         </div>
       </div>
